@@ -1,380 +1,424 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>QTZL — Soluciones Digitales a la Medida | Automatización, Software y Web</title>
-  <meta name="description" content="QTZL construye soluciones digitales a la medida para negocios en todo el mundo: automatización con IA, desarrollo de software, páginas web y sistemas que sí se usan.">
-  <link rel="canonical" href="https://qtzl.cloud/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://qtzl.cloud/">
-  <meta property="og:title" content="QTZL — Soluciones Digitales a la Medida">
-  <meta property="og:description" content="Automatización con IA, software a la medida y desarrollo web para negocios en todo el mundo. Alcance claro, entrega rápida, software tuyo.">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='8' width='32' height='32' fill='%23111827'/%3E%3Cpath d='M9 10h9a5 5 0 010 10h-4l4 4' stroke='%232dd4bf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='22.5' cy='9.5' r='1.8' fill='%232dd4bf'/%3E%3C/svg%3E">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QTZL — Software a la Medida, Automatización con IA y Web | México & Mundial</title>
+  <meta name="description" content="QTZL construye soluciones digitales a la medida: automatización con IA, desarrollo de software y páginas web para negocios en México y en todo el mundo." />
+  <link rel="canonical" href="https://qtzl.cloud/" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --bg:#0a0d12; --bg-soft:#111720; --bg-card:#121923; --bg-card2:#0f151d;
-      --line:#223041; --line2:#2c3d52;
-      --text:#edf3f9; --muted:#a7b7c8; --muted2:#8497ab;
-      --accent:#2dd4bf; --accent-soft:rgba(45,212,191,.1);
-      --max:1180px; --radius:18px;
+    :root{--bg-dark:#0B0C0E;--bg-card:#14161A;--accent-cyan:#3DD6B3;--text-muted:#A0A5B1;}
+    body{background-color:var(--bg-dark);color:#FFF;font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden;}
+    .font-serif-brand{font-family:'Playfair Display',serif;}
+    .tracking-widest-custom{letter-spacing:0.28em;}
+    @media(pointer:fine){
+      .custom-cursor-ring{position:fixed;width:34px;height:34px;border:1px solid rgba(255,255,255,0.35);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s;z-index:9999;}
+      .custom-cursor-dot{position:fixed;width:5px;height:5px;background-color:#3DD6B3;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);z-index:9999;}
     }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font-family:Manrope,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
-    img{max-width:100%;display:block}
-    a{color:inherit;text-decoration:none}
-    .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-    /* nav */
-    .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,13,18,.78);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid rgba(34,48,65,.65)}
-    .nav-inner{max-width:var(--max);margin:0 auto;padding:0 24px;height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.01em}
-    .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#152231,#0f1722);border:1px solid #2a4258;display:grid;place-items:center;flex:0 0 auto}
-    .mark svg{width:20px;height:20px}
-    .brand-name{line-height:1.1}
-    .brand-name small{display:block;font-size:10px;font-weight:700;color:var(--muted2);letter-spacing:.16em;margin-top:3px}
-    .nav-links{display:flex;gap:26px;align-items:center;color:#c7d5e2;font-size:14px;font-weight:600}
-    .nav-links a:hover{color:#fff}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:10px;font-weight:800;font-size:14px;border:1px solid transparent;transition:all .18s ease;cursor:pointer;white-space:nowrap}
-    .btn-primary{background:var(--accent);color:#052a25;box-shadow:0 10px 28px rgba(45,212,191,.16)}
-    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 34px rgba(45,212,191,.22)}
-    .btn-outline{background:transparent;border-color:#35506a;color:var(--text)}
-    .btn-outline:hover{background:rgba(255,255,255,.04);border-color:#4a6a88}
-    .btn-sm{padding:11px 18px;font-size:13px}
-    /* hero */
-    .hero{min-height:92vh;display:flex;align-items:center;padding:140px 0 90px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-    .hero-bg{position:absolute;inset:0;background:
-      radial-gradient(ellipse 60% 55% at 75% 35%, rgba(45,212,191,.16), transparent 60%),
-      radial-gradient(ellipse 40% 40% at 20% 70%, rgba(96,165,250,.10), transparent 60%),
-      linear-gradient(180deg,#0a0d12 0%,#0d141c 100%);}
-    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 70% 70% at 50% 40%, black, transparent);pointer-events:none}
-    .hero .wrap{position:relative;z-index:2}
-    .kicker{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:24px}
-    .kicker span{width:34px;height:1px;background:var(--accent);opacity:.85}
-    h1{font-size:clamp(40px,6.5vw,78px);line-height:1.04;letter-spacing:-.04em;margin:0 0 24px;font-weight:800;max-width:980px}
-    h1 .soft{color:#b9d5ea}
-    h1 .accent{color:var(--accent)}
-    .hero p{font-size:clamp(17px,2.1vw,21px);color:var(--muted);max-width:760px;margin:0 0 36px;line-height:1.8}
-    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px}
-    .hero-notes{display:flex;flex-wrap:wrap;gap:12px 30px;color:#c0cfdd;font-size:14px;font-weight:600}
-    .hero-notes span{display:inline-flex;align-items:center;gap:10px}
-    .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(45,212,191,.10);flex:0 0 auto}
-    /* sections */
-    section{padding:88px 0}
-    .label{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:14px}
-    .label::before{content:"";width:28px;height:1px;background:var(--accent)}
-    h2{font-size:clamp(30px,4.4vw,52px);line-height:1.12;letter-spacing:-.03em;margin:0 0 18px;font-weight:800;max-width:860px}
-    .lead{font-size:18px;color:var(--muted);max-width:760px;margin:0 0 42px;line-height:1.85}
-    /* about */
-    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:end}
-    .about-text p{color:var(--muted);font-size:17px;line-height:1.9;margin:0 0 18px}
-    .pillars{display:grid;gap:16px}
-    .pillar{padding:22px 0;border-bottom:1px solid var(--line);display:flex;gap:18px}
-    .pillar:last-child{border-bottom:0}
-    .pillar-n{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.12em;min-width:28px;padding-top:4px}
-    .pillar h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
-    .pillar p{margin:0;color:var(--muted);font-size:15px;line-height:1.75}
-    /* services */
-    .services{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-    .card{background:linear-gradient(180deg,var(--bg-card),var(--bg-card2));border:1px solid var(--line);border-radius:var(--radius);padding:32px;transition:border-color .18s ease, transform .18s ease}
-    .card:hover{border-color:#36506a;transform:translateY(-2px)}
-    .card-icon{width:48px;height:48px;border-radius:14px;background:var(--accent-soft);border:1px solid rgba(45,212,191,.2);color:var(--accent);display:grid;place-items:center;margin-bottom:22px}
-    .card-icon svg{width:22px;height:22px}
-    .card h3{margin:0 0 12px;font-size:22px;letter-spacing:-.01em}
-    .card p{margin:0;color:var(--muted);font-size:15px;line-height:1.8}
-    .card .more{display:inline-block;margin-top:18px;color:#9fe7db;font-size:13px;font-weight:700}
-    /* stats/value */
-    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#0f151d}
-    .stat{padding:30px 28px;border-right:1px solid var(--line)}
-    .stat:last-child{border-right:0}
-    .stat .num{font-size:30px;font-weight:800;letter-spacing:-.02em;color:#fff;margin-bottom:6px}
-    .stat .num em{color:var(--accent);font-style:normal}
-    .stat p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
-    /* work */
-    .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-    .work{padding:30px;border:1px solid var(--line);border-radius:var(--radius);background:#0f151d}
-    .work .tag{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin-bottom:14px}
-    .work h3{margin:0 0 10px;font-size:22px}
-    .work p{margin:0;color:var(--muted);font-size:15px;line-height:1.8}
-    /* process */
-    .process-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
-    .steps{display:grid;gap:0}
-    .step{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
-    .step:last-child{border-bottom:0}
-    .step-n{width:42px;height:42px;border-radius:12px;background:var(--accent-soft);border:1px solid rgba(45,212,191,.2);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:14px;flex:0 0 auto}
-    .step h3{margin:0 0 6px;font-size:20px}
-    .step p{margin:0;color:var(--muted);font-size:15px;line-height:1.8}
-    .human-box{padding:34px;border:1px solid #2a4458;border-radius:var(--radius);background:linear-gradient(180deg,#12202b,#101821)}
-    .human-box h3{margin:0 0 14px;font-size:28px;letter-spacing:-.02em}
-    .human-box p{margin:0 0 14px;color:var(--muted);font-size:16px;line-height:1.85}
-    .human-box ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
-    .human-box li{display:flex;gap:12px;color:#d6e3ef;font-size:15px}
-    .human-box li::before{content:"✓";color:var(--accent);font-weight:800}
-    /* cta */
-    .cta{padding:40px 0 90px}
-    .cta-box{background:linear-gradient(135deg,#112a2a 0%,#121f30 55%,#141b28 100%);border:1px solid #2a4a55;border-radius:26px;padding:48px 42px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
-    .cta-box h2{margin:0 0 12px;font-size:clamp(28px,4vw,46px);max-width:700px}
-    .cta-box p{margin:0;color:#bfd0de;font-size:18px;max-width:640px;line-height:1.8}
-    .cta-actions{display:flex;gap:12px;flex-wrap:wrap}
-    /* footer */
-    footer{padding:40px 0 50px;border-top:1px solid var(--line);color:var(--muted2);font-size:14px}
-    .foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}
-    .foot h4{margin:0 0 14px;color:#e6eef7;font-size:14px}
-    .foot a{display:block;color:var(--muted2);margin:8px 0}
-    .foot a:hover{color:#fff}
-    .foot-bottom{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-    @media (max-width: 980px){.about-grid,.process-grid,.foot{grid-template-columns:1fr}.cards-3,.work-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}}
-    @media (max-width: 720px){.nav-links .hide{display:none}.hero{min-height:auto;padding:128px 0 72px}}
-    @media (max-width: 560px){.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}.btn{width:100%}.hero-actions,.cta-actions{flex-direction:column;align-items:stretch}.cta-box{padding:34px 24px}}
+    .border-subtle{border-color:rgba(255,255,255,0.08);}
+    .card-hover{transition:all .3s ease;}
+    .card-hover:hover{border-color:rgba(61,214,179,0.5);background-color:#191C22;transform:translateY(-2px);}
+    .lang-btn{opacity:.6}.lang-btn.active{opacity:1;color:#3DD6B3}
   </style>
 </head>
-<body>
-  <header class="nav">
-    <div class="nav-inner">
-      <a class="brand" href="#inicio" aria-label="QTZL inicio">
-        <div class="mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h7a4 4 0 010 8h-3l3 3"/><circle cx="17.5" cy="6.5" r="1.2" fill="#2dd4bf" stroke="none"/></svg>
+<body class="antialiased selection:bg-[#3DD6B3] selection:text-black">
+  <div id="cursor-ring" class="custom-cursor-ring hidden md:block"></div>
+  <div id="cursor-dot" class="custom-cursor-dot hidden md:block"></div>
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-[#0B0C0E]/85 backdrop-blur-md border-b border-subtle">
+    <div class="max-w-[1380px] mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-3 group" aria-label="QTZL inicio">
+        <svg class="w-10 h-10 transition-transform duration-500 group-hover:rotate-45" viewBox="0 0 60 60" fill="none">
+          <path d="M30 6 A24 24 0 0 1 52.8 22.6" stroke="#3DD6B3" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="52.8" cy="22.6" r="2.8" fill="#3DD6B3"/>
+          <path d="M49.4 44.1 A24 24 0 0 1 18.6 51.1" stroke="#3DD6B3" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="18.6" cy="51.1" r="2.8" fill="#3DD6B3"/>
+          <path d="M8.5 40.8 A24 24 0 0 1 17.5 9.5" stroke="#3DD6B3" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="17.5" cy="9.5" r="2.8" fill="#3DD6B3"/>
+        </svg>
+        <div class="hidden sm:block leading-tight">
+          <div class="font-serif-brand text-sm tracking-wide text-white">QTZL</div>
+          <div class="text-[9px] tracking-[0.35em] text-[#A0A5B1]">DIGITAL SOLUTIONS</div>
         </div>
-        <div class="brand-name">QTZL<small>SOLUCIONES DIGITALES</small></div>
       </a>
-      <nav class="nav-links">
-        <a class="hide" href="#servicios">Servicios</a>
-        <a class="hide" href="#proyectos">Proyectos</a>
-        <a class="hide" href="#nosotros">Nosotros</a>
-        <a class="hide" href="#proceso">Cómo trabajamos</a>
-        <a class="btn btn-primary btn-sm" href="#contacto">Hablemos</a>
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-gray-200">
+        <a href="#inicio" class="hover:text-[#3DD6B3] transition" data-i18n="nav.home">Inicio</a>
+        <a href="#servicios" class="hover:text-[#3DD6B3] transition" data-i18n="nav.services">Servicios</a>
+        <a href="#proyectos" class="hover:text-[#3DD6B3] transition" data-i18n="nav.projects">Proyectos</a>
+        <a href="#nosotros" class="hover:text-[#3DD6B3] transition" data-i18n="nav.about">Sobre Nosotros</a>
+        <a href="#contacto" class="hover:text-[#3DD6B3] transition" data-i18n="nav.tell">Cuéntanos Sobre Tu Negocio</a>
+        <a href="mailto:rausch@qtzl.cloud" class="hover:text-[#3DD6B3] transition" data-i18n="nav.account">Acceso A Cuenta</a>
+        <div class="relative group cursor-pointer">
+          <span class="hover:text-[#3DD6B3] transition flex items-center gap-1"><span data-i18n="nav.careers">Carreras</span> <span class="text-[10px]">▾</span></span>
+          <div class="absolute right-0 mt-3 w-48 bg-[#14161A] border border-subtle py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+            <a href="#contacto" class="block px-4 py-2 text-xs hover:bg-white/5 hover:text-[#3DD6B3]" data-i18n="nav.careers1">Colabora con nosotros</a>
+            <a href="#modelo" class="block px-4 py-2 text-xs hover:bg-white/5 hover:text-[#3DD6B3]" data-i18n="nav.careers2">Cultura & IA</a>
+          </div>
+        </div>
+        <div class="relative group cursor-pointer">
+          <span class="hover:text-[#3DD6B3] transition flex items-center gap-1"><span data-i18n="nav.support">Soporte</span> <span class="text-[10px]">▾</span></span>
+          <div class="absolute right-0 mt-3 w-48 bg-[#14161A] border border-subtle py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+            <a href="mailto:rausch@qtzl.cloud" class="block px-4 py-2 text-xs hover:bg-white/5 hover:text-[#3DD6B3]" data-i18n="nav.support1">Centro de ayuda</a>
+            <a href="https://wa.me/528119243005" target="_blank" rel="noopener" class="block px-4 py-2 text-xs hover:bg-white/5 hover:text-[#3DD6B3]">WhatsApp</a>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold">
+          <button id="lang-es" class="lang-btn active" onclick="setLang('es')">🇲🇽 ES</button>
+          <span class="text-white/30">|</span>
+          <button id="lang-en" class="lang-btn" onclick="setLang('en')">EN</button>
+        </div>
       </nav>
+      <button id="mobile-menu-btn" class="lg:hidden text-white p-2" aria-label="Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#14161A] border-b border-subtle px-6 py-4 space-y-3 text-sm">
+      <a href="#inicio" class="block py-1 hover:text-[#3DD6B3]" data-i18n="nav.home">Inicio</a>
+      <a href="#servicios" class="block py-1 hover:text-[#3DD6B3]" data-i18n="nav.services">Servicios</a>
+      <a href="#proyectos" class="block py-1 hover:text-[#3DD6B3]" data-i18n="nav.projects">Proyectos</a>
+      <a href="#nosotros" class="block py-1 hover:text-[#3DD6B3]" data-i18n="nav.about">Sobre Nosotros</a>
+      <a href="#contacto" class="block py-1 hover:text-[#3DD6B3]" data-i18n="nav.tell">Cuéntanos Sobre Tu Negocio</a>
+      <div class="pt-2 flex gap-3 text-xs font-semibold"><button class="lang-btn active" onclick="setLang('es')">🇲🇽 ES</button><button class="lang-btn" onclick="setLang('en')">EN</button></div>
     </div>
   </header>
 
-  <main id="inicio">
-    <section class="hero">
-      <div class="hero-bg"></div>
-      <div class="hero-grid"></div>
-      <div class="wrap">
-        <div class="kicker"><span></span>SOFTWARE A LA MEDIDA / GLOBAL / REMOTO</div>
-        <h1>Tu negocio evoluciona.<br><span class="accent">Nosotros lo construimos.</span></h1>
-        <p>En QTZL creamos soluciones digitales a la medida para negocios en México y en todo el mundo: automatización con IA, software, páginas web y sistemas que resuelven problemas reales. Sin vueltas, sin contratos largos y con un equipo humano detrás.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="mailto:rausch@qtzl.cloud?subject=Quiero%20hablar%20de%20un%20proyecto%20%E2%80%94%20QTZL&body=Hola%20QTZL%2C%0A%0AMe%20gustar%C3%ADa%20ayuda%20con%3A%20%0A%0ANegocio%3A%20%0AObjetivo%3A%20%0ATiempo%20ideal%3A%20%0A">Cuéntanos tu proyecto</a>
-          <a class="btn btn-outline" href="#servicios">Ver servicios</a>
-        </div>
-        <div class="hero-notes">
-          <span><span class="dot"></span>Automatización con IA</span>
-          <span><span class="dot"></span>Desarrollo web y software</span>
-          <span><span class="dot"></span>Atención en español e inglés</span>
-          <span><span class="dot"></span>Trabajo remoto para todo el mundo</span>
-        </div>
-      </div>
-    </section>
+  <!-- HERO -->
+  <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+    <div id="hero-bg" class="absolute inset-0 bg-cover bg-center grayscale brightness-[0.32] transition-all duration-700"
+         style="background-image:url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1920&q=80');"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0B0C0E]/40 via-transparent to-[#0B0C0E]"></div>
+    <button onclick="prevSlide()" aria-label="Anterior" class="hidden md:flex absolute left-8 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 items-center justify-center text-white transition">‹</button>
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+      <h1 id="hero-title" class="text-4xl sm:text-6xl md:text-[68px] font-bold tracking-tight text-white mb-6 leading-tight">QTZL</h1>
+      <p id="hero-subtitle" class="text-base sm:text-lg text-gray-200 max-w-2xl mx-auto mb-10 leading-relaxed font-light" data-i18n="hero.sub">Unimos inteligencia artificial y experiencia humana para construir, automatizar y escalar tu negocio — en México y en todo el mundo.</p>
+      <a href="#nosotros" class="inline-block px-9 py-4 border border-white text-white text-sm font-medium tracking-wide hover:bg-white hover:text-[#0B0C0E] transition duration-300" data-i18n="hero.cta">¿Quieres Saber Más?</a>
+    </div>
+    <button onclick="nextSlide()" aria-label="Siguiente" class="hidden md:flex absolute right-8 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 items-center justify-center text-white transition">›</button>
+    <div class="absolute bottom-8 left-8 z-20 flex items-center gap-5 text-white/80">
+      <a href="https://wa.me/528119243005" target="_blank" rel="noopener" aria-label="WhatsApp" class="hover:text-[#3DD6B3] transition"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+      <a href="mailto:rausch@qtzl.cloud" aria-label="Email" class="hover:text-[#3DD6B3] transition"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+      <a href="https://github.com/oakdorak" target="_blank" rel="noopener" aria-label="GitHub" class="hover:text-[#3DD6B3] transition"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a>
+    </div>
+  </section>
 
-    <section id="nosotros">
-      <div class="wrap about-grid">
-        <div class="about-text">
-          <div class="label">Sobre QTZL</div>
-          <h2>Tecnología útil, hecha por personas.</h2>
-          <p>Somos un estudio de soluciones digitales enfocado en construir lo que tu negocio realmente necesita: desde una página web que convierta, hasta una automatización que te quite horas de trabajo manual o un sistema hecho a tu medida.</p>
-          <p>Trabajamos de forma cercana y clara. Escuchamos tu idea, definimos un alcance realista y construimos una solución que puedas usar, entender y hacer tuya.</p>
-        </div>
-        <div class="pillars">
-          <div class="pillar">
-            <div class="pillar-n">01</div>
-            <div>
-              <h3>Piensa en grande</h3>
-              <p>Cuéntanos qué necesitas. Convertimos ideas sueltas en un plan claro y accionable.</p>
-            </div>
+  <!-- PROPUESTA DE VALOR -->
+  <section id="nosotros" class="py-28 px-6 max-w-[1280px] mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+      <div class="lg:col-span-5 flex flex-col justify-between h-full">
+        <div class="hidden lg:block h-48"></div>
+        <a href="#servicios" class="inline-block text-xs uppercase tracking-widest-custom text-gray-300 hover:text-[#3DD6B3] transition pb-2 border-b border-transparent hover:border-[#3DD6B3] w-fit" data-i18n="about.more">¿Quieres Saber Más?</a>
+      </div>
+      <div class="lg:col-span-7">
+        <h2 class="text-3xl sm:text-5xl font-bold text-white leading-tight mb-6" data-i18n="about.h2">Tu negocio evoluciona,<br/>nosotros lo construimos.</h2>
+        <p class="text-[#A0A5B1] text-base leading-relaxed mb-12" data-i18n="about.p">Somos un estudio de soluciones digitales que combina inteligencia artificial con trabajo humano cercano. Nos cuentas qué necesitas — diseñamos, desarrollamos y ponemos en marcha tu solución. Recibes software que funciona, con comunicación clara y soporte real, sin fricciones técnicas.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-[#14161A] border border-subtle p-8 flex flex-col items-center justify-center text-center aspect-square card-hover">
+            <svg class="w-8 h-8 text-[#3DD6B3] mb-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
+            <span class="text-xs font-semibold tracking-widest uppercase text-white leading-relaxed" data-i18n="about.c1">Piensa en<br/>Grande</span>
           </div>
-          <div class="pillar">
-            <div class="pillar-n">02</div>
-            <div>
-              <h3>Construye sin fricción</h3>
-              <p>Diseñamos y desarrollamos la solución con alcance definido, comunicación simple y entregas reales.</p>
-            </div>
+          <div class="bg-[#14161A] border border-subtle p-8 flex flex-col items-center justify-center text-center aspect-square card-hover">
+            <svg class="w-8 h-8 text-[#3DD6B3] mb-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(150 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)"/></svg>
+            <span class="text-xs font-semibold tracking-widest uppercase text-white leading-relaxed" data-i18n="about.c2">Construye<br/>Sin<br/>Límites</span>
           </div>
-          <div class="pillar">
-            <div class="pillar-n">03</div>
-            <div>
-              <h3>Hazlo tuyo</h3>
-              <p>Tu software, tus datos, tu proceso. Construimos para que tengas control, no dependencia.</p>
-            </div>
+          <div class="bg-[#14161A] border border-subtle p-8 flex flex-col items-center justify-center text-center aspect-square card-hover">
+            <svg class="w-8 h-8 text-[#3DD6B3] mb-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l4 6-10 12L2 9l4-6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg>
+            <span class="text-xs font-semibold tracking-widest uppercase text-white leading-relaxed" data-i18n="about.c3">Escala con<br/>Inteligencia</span>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+    <div class="text-center mt-28"><p class="text-xs uppercase tracking-widest-custom text-[#A0A5B1]" data-i18n="about.some">Algunos de nuestros</p></div>
+  </section>
 
-    <section id="servicios" class="services">
-      <div class="wrap">
-        <div class="label">Servicios</div>
-        <h2>Lo que podemos construir para ti.</h2>
-        <p class="lead">De la idea al sistema funcionando. Creamos soluciones digitales prácticas para operar mejor, vender más y ahorrar tiempo.</p>
-        <div class="cards-3">
-          <div class="card">
-            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/></svg></div>
-            <h3>Desarrollo web</h3>
-            <p>Páginas web, landing pages y tiendas en línea rápidas, claras y enfocadas en convertir visitas en clientes. Diseñadas para verse profesionales en cualquier dispositivo.</p>
-            <span class="more">Web / Landing / E-commerce</span>
-          </div>
-          <div class="card">
-            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M12 18v3M4.2 7.2l2.1 1.2M17.7 15.6l2.1 1.2M3 12h3M18 12h3M4.2 16.8l2.1-1.2M17.7 8.4l2.1-1.2"/><circle cx="12" cy="12" r="3.5"/></svg></div>
-            <h3>Automatización e IA</h3>
-            <p>Automatizamos tareas repetitivas: seguimiento de leads, mensajes, reportes, documentos y flujos entre tus herramientas. Menos trabajo manual, más enfoque en lo importante.</p>
-            <span class="more">IA / Workflows / Agentes</span>
-          </div>
-          <div class="card">
-            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></div>
-            <h3>Software a la medida</h3>
-            <p>Sistemas internos, dashboards, portales y MVPs hechos para la forma en que opera tu negocio. Cuando las herramientas genéricas no encajan, construimos la que sí.</p>
-            <span class="more">MVP / Sistemas / Integraciones</span>
-          </div>
+  <!-- SERVICIOS -->
+  <section id="servicios" class="pb-24">
+    <h2 class="text-center text-5xl sm:text-7xl md:text-8xl font-bold tracking-wider text-white uppercase mb-16" data-i18n="srv.h2">SERVICIOS</h2>
+    <div class="max-w-[1380px] mx-auto border-y border-subtle grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-white/[0.08]">
+      <div class="relative p-10 min-h-[380px] flex flex-col justify-center overflow-hidden group">
+        <div class="absolute inset-0 bg-cover bg-center opacity-30 group-hover:scale-105 transition duration-700" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80');"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0C0E] via-[#0B0C0E]/60 to-transparent"></div>
+        <div class="relative z-10">
+          <h3 class="text-2xl font-bold text-white leading-snug mb-8" data-i18n="srv.card0">Nuestros<br/>Servicios Clave</h3>
+          <a href="#contacto" class="inline-block px-6 py-3 border border-white/25 text-[11px] uppercase tracking-widest text-white hover:border-[#3DD6B3] hover:text-[#3DD6B3] transition" data-i18n="srv.all">Ver todos los servicios</a>
         </div>
       </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <div class="stats">
-          <div class="stat">
-            <div class="num"><em>+</em>Global</div>
-            <p>Trabajamos de forma remota con clientes en cualquier parte del mundo.</p>
-          </div>
-          <div class="stat">
-            <div class="num">ES <em>/</em> EN</div>
-            <p>Comunicación clara en español e inglés para avanzar sin malentendidos.</p>
-          </div>
-          <div class="stat">
-            <div class="num"><em>IA</em> + Humano</div>
-            <p>Usamos IA para acelerar, con criterio humano para construir bien.</p>
-          </div>
-          <div class="stat">
-            <div class="num">100<em>%</em> tuyo</div>
-            <p>Tu solución, tus datos y tu operación. Sin dependencia innecesaria.</p>
-          </div>
-        </div>
+      <div class="p-10 flex flex-col items-center text-center justify-center hover:bg-white/[0.02] transition">
+        <svg class="w-9 h-9 text-[#3DD6B3] mb-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+        <h3 class="text-lg font-bold text-white mb-4" data-i18n="srv.s1t">Desarrollo<br/>De Software</h3>
+        <p class="text-sm text-[#A0A5B1] leading-relaxed" data-i18n="srv.s1p">De la idea al sistema en producción. Construimos aplicaciones web, páginas, tiendas en línea y sistemas a la medida con la tecnología que tu proyecto necesita.</p>
       </div>
-    </section>
-
-    <section id="proyectos" style="padding-top:24px">
-      <div class="wrap">
-        <div class="label">Proyectos</div>
-        <h2>Cosas reales que ya construimos.</h2>
-        <p class="lead">Sin promesas infladas. Software y soluciones digitales funcionando para problemas concretos.</p>
-        <div class="work-grid">
-          <div class="work">
-            <div class="tag">Automatización / IA</div>
-            <h3>Reunión a Acción</h3>
-            <p>Una herramienta que convierte notas o transcripciones de reuniones en resúmenes, decisiones, tareas y correos de seguimiento listos para enviar.</p>
-          </div>
-          <div class="work">
-            <div class="tag">Producto / Privacidad</div>
-            <h3>VoiceShield</h3>
-            <p>Suite de audio enfocada en privacidad, con procesamiento local en el dispositivo. Un producto construido con enfoque de seguridad desde el diseño.</p>
-          </div>
-          <div class="work">
-            <div class="tag">Web / Operación digital</div>
-            <h3>Web y sistemas para negocios</h3>
-            <p>Sitios web y herramientas conectadas para negocios de servicios: presencia profesional, captación de clientes y seguimiento más ordenado.</p>
-          </div>
-        </div>
+      <div class="p-10 flex flex-col items-center text-center justify-center hover:bg-white/[0.02] transition">
+        <svg class="w-9 h-9 text-[#3DD6B3] mb-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+        <h3 class="text-lg font-bold text-white mb-4" data-i18n="srv.s2t">Automatización<br/>Empresarial</h3>
+        <p class="text-sm text-[#A0A5B1] leading-relaxed" data-i18n="srv.s2p">Transformamos tus procesos operativos con IA. Flujos de trabajo inteligentes, seguimiento automático y sistemas que escalan contigo sin aumentar tu carga manual.</p>
       </div>
-    </section>
+      <div class="p-10 flex flex-col items-center text-center justify-center hover:bg-white/[0.02] transition">
+        <svg class="w-9 h-9 text-[#3DD6B3] mb-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 11l3-3 3 2 5-4"/></svg>
+        <h3 class="text-lg font-bold text-white mb-4" data-i18n="srv.s3t">Optimización<br/>Con IA</h3>
+        <p class="text-sm text-[#A0A5B1] leading-relaxed" data-i18n="srv.s3p">Asistentes inteligentes, análisis de datos, detección de oportunidades y dashboards que convierten la información de tu negocio en decisiones claras.</p>
+      </div>
+    </div>
+  </section>
 
-    <section id="proceso" class="services">
-      <div class="wrap process-grid">
+  <!-- MÉTRICAS -->
+  <section class="py-16 border-b border-subtle">
+    <div class="max-w-[1280px] mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08] text-center">
+      <div class="py-6"><div class="text-4xl sm:text-5xl font-light text-white mb-2">Global</div><div class="text-xs sm:text-sm text-[#A0A5B1]" data-i18n="m1">Alcance Remoto</div></div>
+      <div class="py-6"><div class="text-4xl sm:text-5xl font-light text-white mb-2">ES / EN</div><div class="text-xs sm:text-sm text-[#A0A5B1]" data-i18n="m2">Atención Bilingüe</div></div>
+      <div class="py-6"><div class="text-4xl sm:text-5xl font-light text-white mb-2">100%</div><div class="text-xs sm:text-sm text-[#A0A5B1]" data-i18n="m3">Software Tuyo</div></div>
+      <div class="py-6"><div class="text-4xl sm:text-5xl font-light text-white mb-2">24/7</div><div class="text-xs sm:text-sm text-[#A0A5B1]" data-i18n="m4">Sistemas que Trabajan</div></div>
+    </div>
+  </section>
+
+  <!-- MODELO DE TRABAJO -->
+  <section id="modelo" class="relative py-28 overflow-hidden">
+    <div class="pointer-events-none select-none text-right pr-8 opacity-[0.04]">
+      <div class="font-serif-brand text-6xl sm:text-8xl lg:text-9xl font-bold tracking-wider whitespace-nowrap">QTZL</div>
+      <div class="text-2xl sm:text-4xl tracking-[0.4em] mt-2">Build - Automate - Own</div>
+    </div>
+    <div class="max-w-[1280px] mx-auto px-6 -mt-12 sm:-mt-20 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 space-y-16">
         <div>
-          <div class="label">Cómo trabajamos</div>
-          <h2>Un proceso simple, humano y claro.</h2>
-          <p class="lead" style="margin-bottom:18px">Nada de complicarlo. Entendemos tu necesidad, construimos la solución y la dejamos funcionando.</p>
-          <div class="steps">
-            <div class="step">
-              <div class="step-n">1</div>
-              <div>
-                <h3>Escuchamos y definimos</h3>
-                <p>Conocemos tu negocio y el problema real. Definimos un alcance claro con objetivos y tiempos realistas.</p>
-              </div>
+          <div class="relative w-24 h-24 flex items-center justify-center mb-6">
+            <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" stroke="rgba(61,214,179,0.2)" stroke-width="2" fill="none"/><path d="M50 4 A46 46 0 1 1 12 75" stroke="#3DD6B3" stroke-width="2" fill="none"/></svg>
+            <a href="#contacto" aria-label="Contactar" class="w-16 h-16 rounded-full bg-white text-[#3DD6B3] flex items-center justify-center shadow-lg hover:scale-105 transition">
+              <svg class="w-6 h-6 ml-1 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </a>
+          </div>
+          <h3 class="text-2xl font-semibold text-white" data-i18n="model.h">Así es como trabajamos</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6">
+          <div class="flex items-center gap-5">
+            <div class="relative w-20 h-20 flex items-center justify-center shrink-0">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="#3DD6B3" stroke-width="2" stroke-dasharray="60, 100"/></svg>
+              <span class="absolute text-xs font-semibold text-white">60%</span>
             </div>
-            <div class="step">
-              <div class="step-n">2</div>
-              <div>
-                <h3>Construimos y mostramos</h3>
-                <p>Desarrollamos la solución (web, automatización o software) y te mostramos avances para que nada sea una caja negra.</p>
-              </div>
+            <div><div class="text-xs text-[#A0A5B1] mb-1" data-i18n="model.dev">Desarrollo</div><div class="text-xl font-bold text-white leading-tight" data-i18n="model.human">Equipo<br/>Humano</div></div>
+          </div>
+          <div class="flex items-center gap-5">
+            <div class="relative w-20 h-20 flex items-center justify-center shrink-0">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="#3DD6B3" stroke-width="2" stroke-dasharray="40, 100"/></svg>
+              <span class="absolute text-xs font-semibold text-white">40%</span>
             </div>
-            <div class="step">
-              <div class="step-n">3</div>
-              <div>
-                <h3>Entregamos y acompañamos</h3>
-                <p>Publicamos, ajustamos y dejamos todo listo para usarse. La solución se queda contigo.</p>
-              </div>
-            </div>
+            <div><div class="text-xs text-[#A0A5B1] mb-1" data-i18n="model.dev2">Desarrollo</div><div class="text-xl font-bold text-white leading-tight" data-i18n="model.ai">Agentes<br/>de IA</div></div>
           </div>
         </div>
-        <div class="human-box">
-          <div class="label">Nuestro enfoque</div>
-          <h3>Personas reales, apoyadas por IA.</h3>
-          <p>La IA nos ayuda a movernos rápido, pero las decisiones importantes las toma un equipo humano que entiende tu contexto y tu negocio.</p>
-          <p>Eso significa soluciones más rápidas, sin perder el trato cercano ni el cuidado por el detalle.</p>
-          <ul>
-            <li>Comunicación directa y honesta</li>
-            <li>Alcance claro, sin letras chiquitas</li>
-            <li>Soluciones prácticas que sí se usan</li>
-            <li>Soporte cercano después de entregar</li>
+      </div>
+      <div class="lg:col-span-6">
+        <div class="bg-[#3DD6B3] text-[#0B0C0E] p-10 sm:p-14 relative shadow-2xl">
+          <div class="text-[11px] font-bold uppercase tracking-widest-custom text-[#0B0C0E]/75 mb-4" data-i18n="model.kicker">Talento Humano & Agentes IA</div>
+          <h3 class="text-3xl sm:text-4xl font-bold text-white mb-6" data-i18n="model.how">¿Cómo trabajamos?</h3>
+          <p class="text-[#0B0C0E]/90 text-base leading-relaxed mb-10 font-medium" data-i18n="model.p">No somos una fábrica de plantillas ni una agencia impersonal. Somos un estudio donde personas reales usan IA para construir más rápido y mejor — con criterio, comunicación clara y soluciones que sí se adaptan a tu negocio.</p>
+          <div class="flex items-center justify-between pt-4 border-t border-black/10">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-full bg-white/25 border-2 border-white/40 flex items-center justify-center font-bold text-white">Q</div>
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-white" data-i18n="model.foot1">Nuestro modelo</div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0B0C0E]/80" data-i18n="model.foot2">Equipo humano + IA aplicada</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#0B0C0E]"></span><span class="w-2 h-2 rounded-full border border-[#0B0C0E]"></span><span class="w-2 h-2 rounded-full border border-[#0B0C0E]"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS / TRABAJO -->
+  <section id="proyectos" class="py-24 px-6 max-w-[1280px] mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-4">
+        <div class="text-xs uppercase tracking-widest-custom text-[#3DD6B3] mb-3" data-i18n="work.kicker">Nuestros</div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white" data-i18n="work.h2">Proyectos</h2>
+        <p class="text-sm text-[#A0A5B1] mt-5 leading-relaxed max-w-sm" data-i18n="work.p">Soluciones reales, construidas para resolver problemas concretos. Sin humo.</p>
+      </div>
+      <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-[#14161A] border border-subtle p-8 card-hover min-h-[180px] flex flex-col justify-between">
+          <div class="text-[10px] uppercase tracking-widest-custom text-[#3DD6B3] mb-4" data-i18n="work.1tag">Automatización / IA</div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">Reunión a Acción</h3>
+            <p class="text-sm text-[#A0A5B1] leading-relaxed" data-i18n="work.1p">Convierte notas de reuniones en resúmenes, tareas y seguimientos listos para enviar.</p>
+          </div>
+        </div>
+        <div class="bg-[#14161A] border border-subtle p-8 card-hover min-h-[180px] flex flex-col justify-between">
+          <div class="text-[10px] uppercase tracking-widest-custom text-[#3DD6B3] mb-4" data-i18n="work.2tag">Producto / Privacidad</div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">VoiceShield</h3>
+            <p class="text-sm text-[#A0A5B1] leading-relaxed" data-i18n="work.2p">Suite de audio con procesamiento local y enfoque de privacidad desde el diseño.</p>
+          </div>
+        </div>
+        <div class="bg-[#14161A] border border-subtle p-8 card-hover min-h-[180px] flex flex-col justify-between">
+          <div class="text-[10px] uppercase tracking-widest-custom text-[#3DD6B3] mb-4" data-i18n="work.3tag">Web / Operación</div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2" data-i18n="work.3t">Web y sistemas para negocios</h3>
+            <p class="text-sm text-[#A0A5B1] leading-relaxed" data-i18n="work.3p">Sitios web, captación de clientes y herramientas conectadas para operar mejor.</p>
+          </div>
+        </div>
+        <div class="bg-[#14161A] border border-subtle p-8 card-hover min-h-[180px] flex flex-col justify-between">
+          <div class="text-[10px] uppercase tracking-widest-custom text-[#3DD6B3] mb-4" data-i18n="work.4tag">A la medida</div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2" data-i18n="work.4t">Tu próximo proyecto</h3>
+            <p class="text-sm text-[#A0A5B1] leading-relaxed" data-i18n="work.4p">Cuéntanos qué necesitas y lo construimos contigo, paso a paso.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="contacto" class="mt-28 pt-12 border-t border-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <div class="text-xs uppercase tracking-widest-custom text-[#3DD6B3] mb-2" data-i18n="cta.kicker">Contáctanos</div>
+        <p class="text-[#A0A5B1] text-sm max-w-xl" data-i18n="cta.p">¿Tienes una idea o un problema que resolver? Escríbenos y te respondemos con un siguiente paso claro.</p>
+      </div>
+      <a href="mailto:rausch@qtzl.cloud?subject=Proyecto%20QTZL" class="px-8 py-4 border border-white/30 text-sm text-white hover:bg-[#3DD6B3] hover:border-[#3DD6B3] hover:text-[#0B0C0E] font-medium transition" data-i18n="cta.btn">Contáctanos</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-subtle bg-[#0B0C0E] pt-20 pb-10">
+    <div class="max-w-[1280px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:divide-x lg:divide-white/[0.08]">
+      <div class="space-y-10">
+        <div class="flex items-center gap-4">
+          <svg class="w-12 h-12 shrink-0" viewBox="0 0 60 60" fill="none"><path d="M30 6 A24 24 0 0 1 52.8 22.6" stroke="#3DD6B3" stroke-width="2.2" stroke-linecap="round"/><circle cx="52.8" cy="22.6" r="2.8" fill="#3DD6B3"/><path d="M49.4 44.1 A24 24 0 0 1 18.6 51.1" stroke="#3DD6B3" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.6" cy="51.1" r="2.8" fill="#3DD6B3"/><path d="M8.5 40.8 A24 24 0 0 1 17.5 9.5" stroke="#3DD6B3" stroke-width="2.2" stroke-linecap="round"/><circle cx="17.5" cy="9.5" r="2.8" fill="#3DD6B3"/></svg>
+          <div>
+            <div class="font-serif-brand text-xl sm:text-2xl tracking-wide text-white">QTZL</div>
+            <div class="text-[11px] tracking-[0.35em] text-[#A0A5B1] mt-1">Build - Automate - Own</div>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-xs uppercase tracking-widest-custom text-white mb-5" data-i18n="foot.info">Información de Contacto</h4>
+          <ul class="space-y-3 text-sm text-[#A0A5B1]">
+            <li><span class="text-white font-medium" data-i18n="foot.email">Correo Electrónico :</span> <a href="mailto:rausch@qtzl.cloud" class="hover:text-[#3DD6B3]">rausch@qtzl.cloud</a></li>
+            <li><span class="text-white font-medium" data-i18n="foot.addr">Dirección :</span> <span data-i18n="foot.addrval">Monterrey, México · Remoto en todo el mundo</span></li>
+            <li><span class="text-white font-medium" data-i18n="foot.phone">Teléfono :</span> <a href="https://wa.me/528119243005" class="hover:text-[#3DD6B3]" target="_blank" rel="noopener">+52 81 1924 3005</a></li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <section class="cta" id="contacto">
-      <div class="wrap">
-        <div class="cta-box">
-          <div>
-            <div class="label" style="margin-bottom:12px">Contacto</div>
-            <h2>Hablemos de tu proyecto.</h2>
-            <p>Cuéntanos qué necesitas — una página web, una automatización o un sistema a la medida. Te respondemos con un siguiente paso claro.</p>
-          </div>
-          <div class="cta-actions">
-            <a class="btn btn-primary" href="mailto:rausch@qtzl.cloud?subject=Quiero%20hablar%20de%20un%20proyecto%20%E2%80%94%20QTZL&body=Hola%20QTZL%2C%0A%0AMe%20gustar%C3%ADa%20ayuda%20con%3A%20%0A%0ANegocio%3A%20%0AObjetivo%3A%20%0ATiempo%20ideal%3A%20%0A">rausch@qtzl.cloud</a>
-            <a class="btn btn-outline" href="https://wa.me/528119243005" target="_blank" rel="noopener">WhatsApp</a>
+        <div>
+          <h4 class="text-xs uppercase tracking-widest-custom text-white mb-4" data-i18n="foot.follow">Síguenos</h4>
+          <div class="flex items-center gap-5 text-gray-400">
+            <a href="https://github.com/oakdorak" target="_blank" rel="noopener" class="hover:text-[#3DD6B3] transition" aria-label="GitHub">GH</a>
+            <a href="https://wa.me/528119243005" target="_blank" rel="noopener" class="hover:text-[#3DD6B3] transition" aria-label="WhatsApp">WA</a>
+            <a href="mailto:rausch@qtzl.cloud" class="hover:text-[#3DD6B3] transition" aria-label="Email">@</a>
           </div>
         </div>
       </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <div class="foot">
+      <div class="lg:pl-16 space-y-12">
         <div>
-          <div class="brand" style="margin-bottom:14px">
-            <div class="mark" aria-hidden="true" style="width:32px;height:32px;border-radius:9px"><svg viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px"><path d="M7 7h7a4 4 0 010 8h-3l3 3"/><circle cx="17.5" cy="6.5" r="1.2" fill="#2dd4bf" stroke="none"/></svg></div>
-            <div class="brand-name">QTZL<small>SOLUCIONES DIGITALES</small></div>
+          <h4 class="text-xs uppercase tracking-widest-custom text-white mb-3" data-i18n="foot.news">Suscríbete a Nuestro Newsletter</h4>
+          <p class="text-xs text-[#A0A5B1] mb-6" data-i18n="foot.newsp">¡Recibe ideas prácticas sobre IA, automatización y desarrollo de software!</p>
+          <form onsubmit="event.preventDefault(); window.location.href='mailto:rausch@qtzl.cloud?subject=Newsletter%20QTZL&body=Hola%2C%20quiero%20recibir%20novedades.';" class="flex flex-col sm:flex-row">
+            <input type="email" placeholder="Correo Electrónico" class="bg-[#14161A] border border-subtle px-5 py-3.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#3DD6B3] flex-1" data-i18n-placeholder="foot.emailph"/>
+            <button type="submit" class="bg-[#1C1F26] hover:bg-[#3DD6B3] hover:text-[#0B0C0E] border border-subtle px-7 py-3.5 text-xs font-semibold uppercase tracking-widest text-white transition" data-i18n="foot.sub">Suscríbete</button>
+          </form>
+        </div>
+        <div>
+          <h4 class="text-xs uppercase tracking-widest-custom text-white mb-5" data-i18n="foot.news2">Últimas Noticias de IA</h4>
+          <div class="flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=150&q=80" alt="AI" class="w-16 h-16 rounded-full object-cover grayscale hover:grayscale-0 transition"/>
+            <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=150&q=80" alt="AI" class="w-16 h-16 rounded-full object-cover grayscale hover:grayscale-0 transition"/>
+            <img src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=150&q=80" alt="AI" class="w-16 h-16 rounded-full object-cover grayscale hover:grayscale-0 transition"/>
           </div>
-          <p style="margin:0;color:#9aabbd;max-width:320px;line-height:1.8">Soluciones digitales a la medida para negocios en todo el mundo.</p>
-        </div>
-        <div>
-          <h4>Contacto</h4>
-          <a href="mailto:rausch@qtzl.cloud">rausch@qtzl.cloud</a>
-          <a href="https://wa.me/528119243005" target="_blank" rel="noopener">+52 81 1924 3005 (WhatsApp)</a>
-          <span style="display:block;color:var(--muted2);margin-top:8px">Monterrey, México · Remoto global</span>
-        </div>
-        <div>
-          <h4>QTZL</h4>
-          <a href="#servicios">Servicios</a>
-          <a href="#proyectos">Proyectos</a>
-          <a href="#proceso">Cómo trabajamos</a>
-          <a href="/voiceshield/">VoiceShield</a>
         </div>
       </div>
-      <div class="foot-bottom">
-        <div>© <span id="y"></span> QTZL. Todos los derechos reservados.</div>
-        <div>Hecho con cuidado en México.</div>
+    </div>
+    <div class="max-w-[1280px] mx-auto px-6 mt-20 pt-8 border-t border-subtle text-center text-xs text-[#A0A5B1] space-y-3">
+      <div>© <span id="y"></span> QTZL. <span data-i18n="foot.rights">Todos los derechos reservados.</span></div>
+      <div class="flex flex-wrap justify-center gap-6">
+        <a href="mailto:rausch@qtzl.cloud" class="hover:text-white transition" data-i18n="foot.privacy">Privacidad</a>
+        <a href="mailto:rausch@qtzl.cloud" class="hover:text-white transition" data-i18n="foot.terms">Términos</a>
+        <a href="https://qtzl.cloud/" class="hover:text-white transition">qtzl.cloud</a>
       </div>
     </div>
   </footer>
-  <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba" class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-[#0B0C0E] border border-[#3DD6B3] text-white flex items-center justify-center hover:bg-[#3DD6B3] hover:text-[#0B0C0E] transition shadow-lg">⌃</button>
+
+  <script>
+    // Cursor
+    const ring=document.getElementById('cursor-ring'), dot=document.getElementById('cursor-dot');
+    window.addEventListener('mousemove',e=>{ if(ring&&dot){ dot.style.left=e.clientX+'px'; dot.style.top=e.clientY+'px'; ring.style.left=e.clientX+'px'; ring.style.top=e.clientY+'px'; } });
+    // Mobile menu
+    document.getElementById('mobile-menu-btn').addEventListener('click',()=>document.getElementById('mobile-menu').classList.toggle('hidden'));
+    document.querySelectorAll('#mobile-menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobile-menu').classList.add('hidden')));
+
+    // i18n
+    const T = {
+      en: {
+        'nav.home':'Home','nav.services':'Services','nav.projects':'Projects','nav.about':'About Us','nav.tell':'Tell Us About Your Business','nav.account':'Account Access','nav.careers':'Careers','nav.careers1':'Work with us','nav.careers2':'Culture & AI','nav.support':'Support','nav.support1':'Help Center',
+        'hero.sub':'We combine artificial intelligence and human expertise to build, automate, and scale your business — in Mexico and worldwide.',
+        'hero.cta':'Want to Know More?',
+        'about.more':'Want to Know More?',
+        'about.h2':'Your business evolves,<br/>we build it.',
+        'about.p':'We are a digital solutions studio that combines artificial intelligence with close, human work. You tell us what you need — we design, build, and launch your solution. You get software that works, with clear communication and real support, without technical friction.',
+        'about.c1':'Think<br/>Big','about.c2':'Build<br/>Without<br/>Limits','about.c3':'Scale with<br/>Intelligence','about.some':'Some of our',
+        'srv.h2':'SERVICES','srv.card0':'Our<br/>Key Services','srv.all':'View all services',
+        'srv.s1t':'Software<br/>Development','srv.s1p':'From idea to production. We build web apps, websites, online stores, and custom systems with the technology your project needs.',
+        'srv.s2t':'Business<br/>Automation','srv.s2p':'We transform your operations with AI. Smart workflows, automatic follow-ups, and systems that scale with you without adding manual work.',
+        'srv.s3t':'AI<br/>Optimization','srv.s3p':'Intelligent assistants, data analysis, opportunity detection, and dashboards that turn your business information into clear decisions.',
+        'm1':'Remote Reach','m2':'Bilingual Support','m3':'Software You Own','m4':'Systems That Work',
+        'model.h':'This is how we work','model.dev':'Development','model.human':'Human<br/>Team','model.dev2':'Development','model.ai':'AI<br/>Agents',
+        'model.kicker':'Human Talent & AI Agents','model.how':'How do we work?',
+        'model.p':'We are not a template factory or an impersonal agency. We are a studio where real people use AI to build faster and better — with judgment, clear communication, and solutions that truly fit your business.',
+        'model.foot1':'Our model','model.foot2':'Human team + applied AI',
+        'work.kicker':'Our','work.h2':'Projects','work.p':'Real solutions, built to solve concrete problems. No fluff.',
+        'work.1tag':'Automation / AI','work.1p':'Turns meeting notes into summaries, tasks, and follow-ups ready to send.',
+        'work.2tag':'Product / Privacy','work.2p':'An audio suite with local on-device processing and privacy by design.',
+        'work.3tag':'Web / Operations','work.3t':'Web & systems for businesses','work.3p':'Websites, lead capture, and connected tools to run better.',
+        'work.4tag':'Custom made','work.4t':'Your next project','work.4p':'Tell us what you need and we will build it with you, step by step.',
+        'cta.kicker':'Contact Us','cta.p':'Have an idea or a problem to solve? Write to us and we’ll reply with a clear next step.','cta.btn':'Contact Us',
+        'foot.info':'Contact Information','foot.email':'Email :','foot.addr':'Address :','foot.addrval':'Monterrey, Mexico · Remote worldwide','foot.phone':'Phone :','foot.follow':'Follow Us',
+        'foot.news':'Subscribe to Our Newsletter','foot.newsp':'Get practical ideas on AI, automation, and software development.','foot.emailph':'Email address','foot.sub':'Subscribe',
+        'foot.news2':'Latest AI News','foot.rights':'All rights reserved.','foot.privacy':'Privacy','foot.terms':'Terms'
+      },
+      es: {} // default is Spanish (already in HTML)
+    };
+
+    function setLang(lang){
+      document.documentElement.lang = lang === 'en' ? 'en' : 'es';
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const k=el.getAttribute('data-i18n');
+        if(lang==='en' && T.en[k]!==undefined){ el.innerHTML = T.en[k]; }
+        else if(lang==='es'){
+          // restore original by storing it once
+          if(!el.dataset.es) el.dataset.es = el.innerHTML;
+          el.innerHTML = el.dataset.es;
+        }
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+        const k=el.getAttribute('data-i18n-placeholder');
+        if(!el.dataset.esPh) el.dataset.esPh = el.getAttribute('placeholder')||'';
+        if(lang==='en' && T.en[k]) el.setAttribute('placeholder', T.en[k]);
+        else el.setAttribute('placeholder', el.dataset.esPh);
+      });
+      document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll(lang==='en' ? '#lang-en,.lang-btn[onclick*="en"]' : '#lang-es,.lang-btn[onclick*="es"]').forEach(b=>b.classList.add('active'));
+      localStorage.setItem('qtzl_lang', lang);
+    }
+    // store original ES text
+    document.querySelectorAll('[data-i18n]').forEach(el=>{ el.dataset.es = el.innerHTML; });
+    const saved = localStorage.getItem('qtzl_lang');
+    if(saved==='en') setLang('en');
+
+    // Hero carousel
+    const slides = [
+      {title:'QTZL', subEs:'Unimos inteligencia artificial y experiencia humana para construir, automatizar y escalar tu negocio — en México y en todo el mundo.', subEn:'We combine artificial intelligence and human expertise to build, automate, and scale your business — in Mexico and worldwide.', bg:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1920&q=80'},
+      {titleEs:'Soluciones digitales a la medida', titleEn:'Custom digital solutions', subEs:'Automatizamos tus operaciones y construimos páginas web, software y sistemas a la medida para que tu negocio avance más rápido.', subEn:'We automate your operations and build websites, software, and custom systems so your business moves faster.', bg:'https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=1920&q=80'},
+      {titleEs:'Humano + IA', titleEn:'Human + AI', subEs:'Tecnología de punta con trato cercano. Te acompañamos de la idea a la entrega, con claridad y soporte real.', subEn:'Cutting-edge tech with a human touch. We guide you from idea to delivery, with clarity and real support.', bg:'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80'}
+    ];
+    let cur=0;
+    function updateSlide(){
+      const s=slides[cur]; const lang=localStorage.getItem('qtzl_lang')||'es';
+      document.getElementById('hero-title').textContent = (lang==='en' ? (s.titleEn||s.title) : (s.titleEs||s.title));
+      document.getElementById('hero-subtitle').textContent = (lang==='en' ? s.subEn : s.subEs);
+      document.getElementById('hero-bg').style.backgroundImage = `url('${s.bg}')`;
+    }
+    function nextSlide(){ cur=(cur+1)%slides.length; updateSlide(); }
+    function prevSlide(){ cur=(cur-1+slides.length)%slides.length; updateSlide(); }
+    setInterval(nextSlide, 6000);
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
